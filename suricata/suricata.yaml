@@ -1,0 +1,29 @@
+%YAML 1.1
+---
+
+vars:
+  address-groups:
+    HOME_NET: "any"
+    EXTERNAL_NET: "any"
+
+default-rule-path: /etc/suricata/rules
+
+rule-files:
+  - local.rules
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: /var/log/suricata/eve.json
+      types:
+        - alert
+        - http
+        - dns
+        - tls
+  - elasticsearch:
+      enabled: yes
+      # URL Elasticsearch
+      hosts:
+        - http://elasticsearch:9200
+
